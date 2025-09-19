@@ -5,13 +5,9 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import androidx.fragment.app.FragmentContainerView
 
-interface CoffeeListener {
-    fun onSelected(id: Int)
-}
+class MainActivity : AppCompatActivity() {
 
-class MainActivity : AppCompatActivity(), CoffeeListener {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -29,18 +25,6 @@ class MainActivity : AppCompatActivity(), CoffeeListener {
             val listFragment = ListFragment()
             supportFragmentManager.beginTransaction()
                 .replace(R.id.fragment_container, listFragment)
-                .commit()
-        }
-    }
-
-    // Dipanggil ketika item kopi dipilih dari ListFragment
-    override fun onSelected(id: Int) {
-        val detailFragment = DetailFragment.newInstance(id)
-
-        findViewById<FragmentContainerView>(R.id.fragment_container).let { containerLayout ->
-            supportFragmentManager.beginTransaction()
-                .replace(containerLayout.id, detailFragment)
-                .addToBackStack(null) // supaya bisa balik dengan tombol back
                 .commit()
         }
     }
